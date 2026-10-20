@@ -9,7 +9,7 @@ import {
   MessageSquare,
   FileText,
   Terminal,
-  Info,
+  ShieldCheck,
   Sliders,
 } from 'lucide-react';
 import type { GPUSupportResult } from '../engine/gpuCheck';
@@ -76,12 +76,17 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/20 text-white font-black text-base">
               N
             </div>
-            <h1 className="text-base font-bold tracking-tight text-white">
-              Northstar RAG
-            </h1>
+            <div>
+              <h1 className="text-base font-bold tracking-tight text-white leading-none">
+                Northstar RAG
+              </h1>
+              <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-indigo-400/90 mt-1">
+                AI Governance Assurance Demo
+              </p>
+            </div>
           </div>
 
-          {/* 2. Primary Navigation Tabs (View Switcher: About first) */}
+          {/* 2. Primary Navigation Tabs (View Switcher: Governance first) */}
           <div className="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800 shadow-inner self-start md:self-center overflow-x-auto max-w-full">
             <button
               onClick={() => onViewChange('about')}
@@ -91,8 +96,8 @@ export const Header: React.FC<HeaderProps> = ({
                   : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/60'
               }`}
             >
-              <Info className="w-3.5 h-3.5" />
-              <span>About</span>
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>Governance</span>
             </button>
 
             <button

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import { ShieldAlert } from 'lucide-react';
 import { Header, AppViewMode } from './components/Header';
 import { EvaluationQueryBar } from './components/EvaluationQueryBar';
 import { ChatInterface, ChatMessage } from './components/ChatInterface';
@@ -485,6 +486,17 @@ export const App: React.FC = () => {
         onInitializeLLM={handleInitializeLLM}
         onOpenSettings={() => setIsSettingsOpen(true)}
       />
+
+      {/* 2. Persistent disclosure strip: fictional corpus and intended use */}
+      <div className="shrink-0 border-b border-amber-900/40 bg-amber-950/25">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-center gap-2 text-[11px] text-amber-100/80 text-center">
+          <ShieldAlert className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+          <span>
+            <strong className="font-semibold text-amber-200">Fictional data.</strong> Northstar Urgent Care
+            Cooperative is synthetic. This is an AI governance demonstration, not medical or operational advice.
+          </span>
+        </div>
+      </div>
 
       {/* Main Workspace based on current view */}
       <main className="flex-1 min-h-0 max-w-7xl w-full mx-auto p-2 sm:p-4 flex flex-col overflow-hidden">
