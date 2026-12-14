@@ -3,5 +3,63 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+
+  /* Semantic tokens: space-separated RGB channels so
+     theme.extend.colors entries can use <alpha-value>. */
+  --canvas: 247 248 246;
+  --surface: 255 255 255;
+  --surface-subtle: 241 243 241;
+  --surface-strong: 233 236 232;
+  --sunken: 233 236 232;
+  --line: 221 225 220;
+  --line-strong: 125 138 131;
+  --ink: 19 35 29;
+  --ink-secondary: 63 78 71;
+  --ink-muted: 95 110 103;
+  --ink-inverse: 255 255 255;
+  --accent: 20 92 74;
+  --accent-hover: 12 74 60;
+  --accent-subtle: 230 240 236;
+  --success: 27 107 58;
+  --success-bg: 232 243 236;
+  --warn: 138 90 0;
+  --warn-bg: 251 243 226;
+  --danger: 161 50 50;
+  --danger-bg: 251 236 236;
+  --info: 36 86 122;
+  --info-bg: 234 241 247;
+  --focus: 20 92 74;
+}
+
+@layer base {
+  html {
+    background-color: #f7f8f6;
+  }
+
+  body {
+    background-color: #f7f8f6;
+    color: #13231d;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--accent-subtle);
+    color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

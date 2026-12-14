@@ -468,7 +468,7 @@ export const App: React.FC = () => {
   );
 
   return (
-    <div className="h-[100dvh] max-h-[100dvh] bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white overflow-hidden">
+    <div className="h-[100dvh] max-h-[100dvh] bg-canvas text-ink flex flex-col font-sans overflow-hidden">
       {/* 1. Global Header with View Switcher, Stats, and Actions */}
       <Header
         currentView={currentView}
@@ -488,11 +488,11 @@ export const App: React.FC = () => {
       />
 
       {/* 2. Persistent disclosure strip: fictional corpus and intended use */}
-      <div className="shrink-0 border-b border-amber-900/40 bg-amber-950/25">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-center gap-2 text-[11px] text-amber-100/80 text-center">
-          <ShieldAlert className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+      <div className="shrink-0 border-b border-line bg-warn-bg">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-center gap-2 text-[11px] text-ink-secondary text-center">
+          <ShieldAlert className="w-3.5 h-3.5 text-warn shrink-0" />
           <span>
-            <strong className="font-semibold text-amber-200">Fictional data.</strong> Northstar Urgent Care
+            <strong className="font-semibold text-warn">Fictional data.</strong> Northstar Urgent Care
             Cooperative is synthetic. This is an AI governance demonstration, not medical or operational advice.
           </span>
         </div>
@@ -550,7 +550,7 @@ export const App: React.FC = () => {
 
         {/* VIEW 3: DEVTOOLS & INSPECTOR */}
         {currentView === 'devtools' && (
-          <div className="flex-1 min-h-0 rounded-2xl overflow-hidden border border-slate-800 shadow-2xl flex flex-col">
+          <div className="flex-1 min-h-0 rounded-[12px] overflow-hidden border border-line shadow-card flex flex-col">
             <DevToolsDrawer
               isOpen={true}
               activeTab={devToolsTab}
