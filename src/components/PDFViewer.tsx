@@ -191,42 +191,42 @@ export const PDFViewer: React.FC<PDFViewerProps> = ({
   });
 
   return (
-    <div className="flex-1 flex flex-col h-full min-h-[700px] bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-2xl relative">
+    <div className="flex-1 flex flex-col h-full min-h-0 bg-surface rounded-[12px] border border-line overflow-hidden relative">
       {/* 1. Global PDF Toolbar (Document Selector Dropdown + Controls) */}
-      <div className="px-4 py-2.5 bg-slate-950/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 z-20">
+      <div className="px-4 py-2.5 bg-surface-subtle border-b border-line flex flex-wrap items-center justify-between gap-3 z-20">
         {/* Left: Document Selector Dropdown */}
         <div className="relative" ref={dropdownRef}>
           <button
             onClick={() => setIsDocDropdownOpen(!isDocDropdownOpen)}
-            className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-750 text-xs font-medium text-slate-200 transition shadow-sm cursor-pointer"
+            className="flex items-center gap-2.5 px-3 py-1.5 rounded-[8px] bg-surface hover:bg-surface-subtle border border-line-strong text-xs font-medium text-ink transition cursor-pointer"
             title="Click to select another Northstar document"
           >
-            <FileText className="w-4 h-4 text-indigo-400 shrink-0" />
-            <span className="font-mono text-xs font-bold px-1.5 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800/80">
+            <FileText className="w-4 h-4 text-accent shrink-0" />
+            <span className="font-mono text-xs font-bold px-1.5 py-0.5 rounded bg-accent-subtle text-accent border border-line-strong">
               {currentDoc?.id || 'Select'}
             </span>
-            <span className="truncate max-w-[200px] sm:max-w-[340px] font-semibold text-white">
+            <span className="truncate max-w-[200px] sm:max-w-[340px] font-semibold text-ink">
               {currentDoc?.title || 'Choose Document'}
             </span>
             <ChevronDown
-              className={`w-3.5 h-3.5 text-slate-400 transition-transform ${
-                isDocDropdownOpen ? 'rotate-180 text-white' : ''
+              className={`w-3.5 h-3.5 text-ink-muted transition-transform ${
+                isDocDropdownOpen ? 'rotate-180 text-ink' : ''
               }`}
             />
           </button>
 
           {/* Dropdown Menu Modal */}
           {isDocDropdownOpen && (
-            <div className="absolute left-0 top-full mt-1.5 w-80 sm:w-96 bg-slate-900 border border-slate-750 rounded-2xl shadow-2xl overflow-hidden z-50 animate-scaleUp">
-              <div className="p-3 border-b border-slate-800 bg-slate-950">
+            <div className="absolute left-0 top-full mt-1.5 w-80 sm:w-96 bg-surface border border-line rounded-[12px] shadow-card overflow-hidden z-50 animate-scaleUp">
+              <div className="p-3 border-b border-line bg-surface-subtle">
                 <div className="relative">
-                  <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500" />
+                  <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-ink-muted" />
                   <input
                     type="text"
                     value={docSearchQuery}
                     onChange={(e) => setDocSearchQuery(e.target.value)}
                     placeholder="Search 21 documents..."
-                    className="w-full pl-8 pr-3 py-1.5 bg-slate-900 border border-slate-800 rounded-lg text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+                    className="w-full pl-8 pr-3 py-1.5 bg-surface-subtle border border-line-strong rounded-[8px] text-xs text-ink placeholder-ink-muted focus:outline-none focus:border-accent"
                     autoFocus
                   />
                 </div>
@@ -245,37 +245,37 @@ export const PDFViewer: React.FC<PDFViewerProps> = ({
                         setCurrentPage(1);
                         setIsDocDropdownOpen(false);
                       }}
-                      className={`w-full text-left p-2 rounded-xl transition flex flex-col gap-0.5 cursor-pointer border ${
+                      className={`w-full text-left p-2 rounded-[8px] transition flex flex-col gap-0.5 cursor-pointer border ${
                         isSelected
-                          ? 'bg-indigo-950/80 border-indigo-700 text-white shadow-sm'
-                          : 'bg-transparent border-transparent text-slate-300 hover:bg-slate-800/70 hover:text-white'
+                          ? 'bg-accent-subtle border-line-strong text-ink shadow-sm'
+                          : 'bg-transparent border-transparent text-ink-secondary hover:bg-surface-subtle hover:text-ink'
                       }`}
                     >
                       <div className="flex items-center justify-between w-full">
                         <span
                           className={`font-mono text-[11px] font-bold px-1.5 py-0.5 rounded ${
                             isSelected
-                              ? 'bg-indigo-600 text-white'
-                              : 'bg-slate-800 text-indigo-300 border border-slate-750'
+                              ? 'bg-accent text-ink-inverse'
+                              : 'bg-surface-subtle text-accent border border-line-strong'
                           }`}
                         >
                           {doc.id}
                         </span>
                         <div className="flex items-center gap-1.5">
                           {doc.status === 'current' && (
-                            <span className="flex items-center gap-1 text-[10px] text-emerald-400 font-semibold bg-emerald-950/50 px-1.5 py-0.2 rounded border border-emerald-800/60">
+                            <span className="flex items-center gap-1 text-[10px] text-success font-semibold bg-success-bg px-1.5 py-0.2 rounded border border-success/40">
                               <CheckCircle className="w-2.5 h-2.5" />
                               current
                             </span>
                           )}
                           {doc.status === 'scheduled' && (
-                            <span className="flex items-center gap-1 text-[10px] text-cyan-400 font-semibold bg-cyan-950/50 px-1.5 py-0.2 rounded border border-cyan-800/60">
+                            <span className="flex items-center gap-1 text-[10px] text-info font-semibold bg-info-bg px-1.5 py-0.2 rounded border border-info/40">
                               <Clock className="w-2.5 h-2.5" />
                               scheduled
                             </span>
                           )}
                           {doc.status === 'superseded' && (
-                            <span className="flex items-center gap-1 text-[10px] text-amber-400 font-semibold bg-amber-950/50 px-1.5 py-0.2 rounded border border-amber-800/60">
+                            <span className="flex items-center gap-1 text-[10px] text-warn font-semibold bg-warn-bg px-1.5 py-0.2 rounded border border-warn/40">
                               <Archive className="w-2.5 h-2.5" />
                               superseded
                             </span>
@@ -283,14 +283,14 @@ export const PDFViewer: React.FC<PDFViewerProps> = ({
                         </div>
                       </div>
 
-                      <div className="text-xs font-medium truncate text-slate-200 mt-0.5">
+                      <div className="text-[13px] font-medium truncate text-ink mt-0.5">
                         {doc.title}
                       </div>
 
-                      <div className="flex items-center justify-between text-[10px] text-slate-400 font-mono">
+                      <div className="flex items-center justify-between text-[10px] text-ink-muted font-mono">
                         <span>{doc.filename}</span>
                         {docChunksCount > 0 && (
-                          <span className="text-indigo-400 font-sans">{docChunksCount} chunks</span>
+                          <span className="text-accent font-sans">{docChunksCount} chunks</span>
                         )}
                       </div>
                     </button>
@@ -304,22 +304,22 @@ export const PDFViewer: React.FC<PDFViewerProps> = ({
         {/* Center/Right: Navigation & Panel Toggle Controls */}
         <div className="flex items-center gap-2">
           {/* Pagination Controls */}
-          <div className="flex items-center bg-slate-900 rounded-lg border border-slate-750 p-0.5 text-xs text-slate-300">
+          <div className="flex items-center bg-surface-subtle rounded-[8px] border border-line p-0.5 text-xs text-ink-secondary">
             <button
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               disabled={currentPage <= 1 || pdfLoading}
-              className="p-1 hover:text-white disabled:opacity-30 disabled:hover:text-slate-300 rounded transition cursor-pointer"
+              className="p-1 hover:text-ink disabled:opacity-30 disabled:hover:text-ink-secondary rounded transition cursor-pointer"
               title="Previous page"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="px-2 font-mono text-[11px] text-slate-200">
+            <span className="px-2 font-mono text-[11px] text-ink">
               Page {currentPage} of {totalPages}
             </span>
             <button
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               disabled={currentPage >= totalPages || pdfLoading}
-              className="p-1 hover:text-white disabled:opacity-30 disabled:hover:text-slate-300 rounded transition cursor-pointer"
+              className="p-1 hover:text-ink disabled:opacity-30 disabled:hover:text-ink-secondary rounded transition cursor-pointer"
               title="Next page"
             >
               <ChevronRight className="w-4 h-4" />
@@ -327,20 +327,20 @@ export const PDFViewer: React.FC<PDFViewerProps> = ({
           </div>
 
           {/* Zoom Controls */}
-          <div className="flex items-center bg-slate-900 rounded-lg border border-slate-750 p-0.5 text-xs text-slate-300">
+          <div className="flex items-center bg-surface-subtle rounded-[8px] border border-line p-0.5 text-xs text-ink-secondary">
             <button
               onClick={() => setScale((s) => Math.max(0.5, s - 0.25))}
-              className="p-1 hover:text-white transition cursor-pointer"
+              className="p-1 hover:text-ink transition cursor-pointer"
               title="Zoom out"
             >
               <ZoomOut className="w-3.5 h-3.5" />
             </button>
-            <span className="px-1.5 font-mono text-[10px] text-slate-300">
+            <span className="px-1.5 font-mono text-[10px] text-ink-muted">
               {Math.round(scale * 100)}%
             </span>
             <button
               onClick={() => setScale((s) => Math.min(2.5, s + 0.25))}
-              className="p-1 hover:text-white transition cursor-pointer"
+              className="p-1 hover:text-ink transition cursor-pointer"
               title="Zoom in"
             >
               <ZoomIn className="w-3.5 h-3.5" />
@@ -352,15 +352,15 @@ export const PDFViewer: React.FC<PDFViewerProps> = ({
             onClick={() => setIsChunksPanelOpen(!isChunksPanelOpen)}
             className={`flex items-center gap-1.5 px-3 py-1 rounded-lg border text-xs font-medium transition cursor-pointer ${
               isChunksPanelOpen
-                ? 'bg-indigo-950 text-indigo-300 border-indigo-800'
-                : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-750 hover:text-white'
+                ? 'bg-accent-subtle text-accent border-line'
+                : 'bg-surface-subtle hover:bg-surface text-ink-secondary border-line'
             }`}
             title={isChunksPanelOpen ? 'Collapse chunks sidebar' : 'Expand chunks sidebar'}
           >
             {isChunksPanelOpen ? (
-              <PanelRightClose className="w-3.5 h-3.5 text-indigo-400" />
+              <PanelRightClose className="w-3.5 h-3.5 text-accent" />
             ) : (
-              <PanelRightOpen className="w-3.5 h-3.5 text-slate-400" />
+              <PanelRightOpen className="w-3.5 h-3.5 text-ink-muted" />
             )}
             <span className="hidden sm:inline">
               Page Chunks ({pageChunks.length})
@@ -372,19 +372,19 @@ export const PDFViewer: React.FC<PDFViewerProps> = ({
       {/* 2. Main Workspace Body: Rendered Canvas + Collapsible Chunks Drawer */}
       <div className="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
         {/* PDF Canvas Viewport */}
-        <div className="flex-1 overflow-auto p-4 flex items-center justify-center bg-slate-950 transition-all">
+        <div className="flex-1 overflow-auto p-4 flex items-center justify-center bg-sunken transition-all">
           {pdfLoading ? (
-            <div className="flex flex-col items-center justify-center text-slate-400 gap-3">
-              <div className="w-8 h-8 rounded-full border-2 border-indigo-500 border-t-transparent animate-spin" />
-              <p className="text-xs">Rendering PDF page {currentPage}...</p>
+            <div className="flex flex-col items-center justify-center text-ink-muted gap-3">
+              <div className="w-8 h-8 rounded-full border-2 border-accent border-t-transparent animate-spin" />
+              <p className="text-[12px]">Rendering PDF page {currentPage}...</p>
             </div>
           ) : pdfError ? (
-            <div className="p-4 rounded-xl bg-red-950/40 border border-red-800 text-red-300 text-xs max-w-md text-center">
+            <div className="p-4 rounded-[8px] bg-danger-bg border border-line text-danger text-[13px] max-w-md text-center">
               <p className="font-semibold mb-1">Could not render PDF</p>
               <p className="font-mono text-[11px]">{pdfError}</p>
             </div>
           ) : (
-            <div className="shadow-2xl rounded border border-slate-750 bg-white overflow-hidden transition-all duration-200">
+            <div className="rounded-[8px] border border-line bg-white overflow-hidden transition-all duration-200">
               <canvas ref={canvasRef} className="block" />
             </div>
           )}
@@ -392,17 +392,17 @@ export const PDFViewer: React.FC<PDFViewerProps> = ({
 
         {/* 3. Collapsible Right Column: Page Chunks (Scrolls within viewport height) */}
         {isChunksPanelOpen && (
-          <div className="w-full lg:w-80 bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-800 flex flex-col shrink-0 min-h-0 overflow-hidden animate-fadeIn transition-all">
-            <div className="p-3 border-b border-slate-800 bg-slate-950/60 flex items-center justify-between shrink-0">
+          <div className="w-full lg:w-80 bg-surface border-t lg:border-t-0 lg:border-l border-line flex flex-col shrink-0 min-h-0 overflow-hidden">
+            <div className="p-3 border-b border-line bg-surface-subtle/60 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-1.5">
-                <Bookmark className="w-4 h-4 text-indigo-400" />
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                <Bookmark className="w-4 h-4 text-accent" />
+                <h4 className="text-[11px] font-bold uppercase tracking-wider text-ink-secondary">
                   Page {currentPage} Chunks ({pageChunks.length})
                 </h4>
               </div>
               <button
                 onClick={() => setIsChunksPanelOpen(false)}
-                className="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-800 transition cursor-pointer"
+                className="text-ink-muted hover:text-ink p-1 rounded hover:bg-surface-subtle transition cursor-pointer"
                 title="Collapse sidebar"
               >
                 <PanelRightClose className="w-3.5 h-3.5" />
@@ -412,10 +412,10 @@ export const PDFViewer: React.FC<PDFViewerProps> = ({
             {/* Chunks List: strictly scrolls internally matching PDF canvas height */}
             <div className="flex-1 min-h-0 overflow-y-auto p-3 space-y-3">
               {pageChunks.length === 0 ? (
-                <div className="h-full flex flex-col items-center justify-center text-center p-6 text-slate-500">
+                <div className="h-full flex flex-col items-center justify-center text-center p-6 text-ink-muted">
                   <Info className="w-8 h-8 mb-2 opacity-50" />
                   <p className="text-xs">No chunks loaded for page {currentPage}.</p>
-                  <p className="text-[11px] mt-1 text-slate-600">
+                  <p className="text-[12px] mt-1 text-ink-muted">
                     Click "Load Corpus" to vectorize all document pages.
                   </p>
                 </div>
@@ -435,36 +435,36 @@ export const PDFViewer: React.FC<PDFViewerProps> = ({
                       key={chunk.id}
                       className={`p-3 rounded-xl border text-xs transition flex flex-col gap-2 ${
                         isTargetChunk
-                          ? 'bg-indigo-950/80 border-indigo-500 shadow-md shadow-indigo-500/20 ring-1 ring-indigo-400'
-                          : 'bg-slate-950/70 border-slate-800 hover:border-slate-700'
+                          ? 'bg-accent-subtle border border-accent shadow-card ring-1 ring-accent'
+                          : 'bg-surface-subtle border border-line hover:border-line-strong'
                       }`}
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800/80">
+                          <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-accent-subtle text-accent border border-line-strong">
                             Chunk #{idx + 1}
                           </span>
-                          <span className="font-mono text-[10px] text-slate-400">
+                          <span className="font-mono text-[10px] text-ink-muted">
                             {chunk.id}
                           </span>
                         </div>
                         {hasVector && (
-                          <span className="text-[9px] font-mono text-emerald-400 bg-emerald-950/60 px-1.5 py-0.2 rounded border border-emerald-800">
+                          <span className="text-[9px] font-mono text-success bg-success-bg px-1.5 py-0.2 rounded border border-success/40">
                             384d Float32
                           </span>
                         )}
                       </div>
 
-                      <p className="text-slate-300 leading-relaxed font-sans line-clamp-6 select-text whitespace-pre-wrap">
+                      <p className="text-ink-secondary leading-relaxed font-sans line-clamp-6 select-text whitespace-pre-wrap">
                         {cleanText}
                       </p>
 
-                      <div className="flex items-center justify-between pt-1 border-t border-slate-800/80 text-[10px] text-slate-500 font-mono">
+                      <div className="flex items-center justify-between pt-1 border-t border-line text-[11px] text-ink-muted font-mono">
                         <span>{cleanText.length} characters</span>
                         {onAskAboutChunk && (
                           <button
                             onClick={() => onAskAboutChunk(chunk)}
-                            className="text-indigo-400 hover:text-indigo-300 hover:underline flex items-center gap-1 font-sans font-medium cursor-pointer"
+                            className="text-accent hover:underline flex items-center gap-1 font-sans font-medium cursor-pointer"
                           >
                             <Sparkles className="w-2.5 h-2.5" />
                             Query about this
