@@ -184,13 +184,13 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
               }`}
             >
               {msg.sender === 'assistant' && (
-                <div className="w-8 h-8 rounded-xl bg-accent flex items-center justify-center text-ink-inverse shrink-0 mt-0.5">
+                <div className="w-8 h-8 rounded-[8px] bg-accent flex items-center justify-center text-ink-inverse shrink-0 mt-0.5">
                   <Bot className="w-4 h-4" />
                 </div>
               )}
 
               <div
-                className={`max-w-[85%] sm:max-w-[78%] rounded-2xl p-4 shadow-sm border ${
+                className={`max-w-[85%] sm:max-w-[78%] rounded-[12px] p-4 shadow-card border ${
                   msg.sender === 'user'
                     ? 'bg-accent text-ink-inverse border-accent rounded-tr-none'
                     : 'bg-surface text-ink border-line rounded-tl-none'
@@ -257,7 +257,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
           <button
             type="submit"
             disabled={!inputText.trim() || isGenerating}
-            className={`px-5 py-3 rounded-xl font-semibold text-sm flex items-center gap-2 transition shadow-md cursor-pointer ${
+            className={`px-5 py-3 rounded-[8px] font-semibold text-sm flex items-center gap-2 transition shadow-card cursor-pointer ${
               !inputText.trim() || isGenerating
                 ? 'bg-surface-strong text-ink-muted cursor-not-allowed'
                 : 'bg-accent hover:bg-accent-hover text-ink-inverse shadow-card'

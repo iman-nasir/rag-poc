@@ -57,7 +57,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <Sliders className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-white">RAG Pipeline & Model Settings</h2>
+              <h2 className="text-base font-bold text-ink">RAG Pipeline & Model Settings</h2>
               <p className="text-xs text-ink-muted">
                 Configure in-browser LLM generators, ONNX embeddings, and chunk parameters.
               </p>

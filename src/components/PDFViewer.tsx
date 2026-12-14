@@ -433,7 +433,7 @@ export const PDFViewer: React.FC<PDFViewerProps> = ({
                   return (
                     <div
                       key={chunk.id}
-                      className={`p-3 rounded-xl border text-xs transition flex flex-col gap-2 ${
+                      className={`p-3 rounded-[12px] border text-xs transition flex flex-col gap-2 ${
                         isTargetChunk
                           ? 'bg-accent-subtle border border-accent shadow-card ring-1 ring-accent'
                           : 'bg-surface-subtle border border-line hover:border-line-strong'

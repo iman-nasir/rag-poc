@@ -84,7 +84,7 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
             <Terminal className="w-4 h-4 text-accent" />
-            <h3 className="text-sm font-bold text-white tracking-wide">
+            <h3 className="text-sm font-bold text-ink tracking-wide">
               RAG DevTools & Diagnostics
             </h3>
             <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-accent-subtle text-accent border border-line-strong">
