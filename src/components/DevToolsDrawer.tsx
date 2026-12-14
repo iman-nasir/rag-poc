@@ -78,36 +78,36 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
   });
 
   return (
-    <aside className="border-t lg:border-t-0 lg:border-l border-slate-800 bg-slate-920 bg-slate-900/95 backdrop-blur flex flex-col h-full z-20 overflow-hidden shadow-2xl">
+    <aside className="border-t lg:border-t-0 lg:border-l border-line bg-surface backdrop-blur flex flex-col h-full z-20 overflow-hidden shadow-raised">
       {/* Drawer Header & Tabs */}
-      <div className="border-b border-slate-800 bg-slate-950/70 p-3 sm:px-4">
+      <div className="border-b border-line bg-surface-subtle p-3 sm:px-4">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
-            <Terminal className="w-4 h-4 text-indigo-400" />
+            <Terminal className="w-4 h-4 text-accent" />
             <h3 className="text-sm font-bold text-white tracking-wide">
               RAG DevTools & Diagnostics
             </h3>
-            <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">
+            <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-accent-subtle text-accent border border-line-strong">
               Inspectability Core
             </span>
           </div>
 
           <button
             onClick={onClose}
-            className="text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 transition"
+            className="text-xs text-ink-muted hover:text-white px-2 py-1 rounded bg-surface-subtle hover:bg-surface-subtle transition"
           >
             Hide Drawer
           </button>
         </div>
 
         {/* Tab Buttons */}
-        <div className="grid grid-cols-4 gap-1 p-1 bg-slate-900 rounded-lg border border-slate-800 text-xs">
+        <div className="grid grid-cols-4 gap-1 p-1 bg-surface rounded-[8px] border border-line text-xs">
           <button
             onClick={() => onTabChange('chunks')}
-            className={`py-1.5 px-2 rounded-md font-medium text-center truncate transition flex items-center justify-center gap-1.5 ${
+            className={`py-1.5 px-2 rounded-[8px] font-medium text-center truncate transition flex items-center justify-center gap-1.5 ${
               activeTab === 'chunks'
-                ? 'bg-indigo-600 text-white font-semibold shadow'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+                ? 'bg-accent text-white font-semibold shadow'
+                : 'text-ink-muted hover:text-ink hover:bg-surface-subtle/60'
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
@@ -117,10 +117,10 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
 
           <button
             onClick={() => onTabChange('search')}
-            className={`py-1.5 px-2 rounded-md font-medium text-center truncate transition flex items-center justify-center gap-1.5 ${
+            className={`py-1.5 px-2 rounded-[8px] font-medium text-center truncate transition flex items-center justify-center gap-1.5 ${
               activeTab === 'search'
-                ? 'bg-indigo-600 text-white font-semibold shadow'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+                ? 'bg-accent text-white font-semibold shadow'
+                : 'text-ink-muted hover:text-ink hover:bg-surface-subtle/60'
             }`}
           >
             <Search className="w-3.5 h-3.5" />
@@ -130,10 +130,10 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
 
           <button
             onClick={() => onTabChange('prompt')}
-            className={`py-1.5 px-2 rounded-md font-medium text-center truncate transition flex items-center justify-center gap-1.5 ${
+            className={`py-1.5 px-2 rounded-[8px] font-medium text-center truncate transition flex items-center justify-center gap-1.5 ${
               activeTab === 'prompt'
-                ? 'bg-indigo-600 text-white font-semibold shadow'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+                ? 'bg-accent text-white font-semibold shadow'
+                : 'text-ink-muted hover:text-ink hover:bg-surface-subtle/60'
             }`}
           >
             <Code2 className="w-3.5 h-3.5" />
@@ -143,10 +143,10 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
 
           <button
             onClick={() => onTabChange('diagnostics')}
-            className={`py-1.5 px-2 rounded-md font-medium text-center truncate transition flex items-center justify-center gap-1.5 ${
+            className={`py-1.5 px-2 rounded-[8px] font-medium text-center truncate transition flex items-center justify-center gap-1.5 ${
               activeTab === 'diagnostics'
-                ? 'bg-indigo-600 text-white font-semibold shadow'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+                ? 'bg-accent text-white font-semibold shadow'
+                : 'text-ink-muted hover:text-ink hover:bg-surface-subtle/60'
             }`}
           >
             <Activity className="w-3.5 h-3.5" />
@@ -160,31 +160,31 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
       {activeTab === 'chunks' && (
         <div className="flex-1 overflow-hidden flex flex-col p-4">
           <div className="mb-3 space-y-2">
-            <div className="flex items-center justify-between text-xs text-slate-300">
+            <div className="flex items-center justify-between text-xs text-ink-secondary">
               <span className="font-semibold">
                 In-Memory Chunks ({filteredChunks.length} of {allChunks.length})
               </span>
-              <span className="text-[11px] text-slate-400 font-mono">
+              <span className="text-[11px] text-ink-muted font-mono">
                 {storeStats.documentsIndexed} Documents Indexed
               </span>
             </div>
 
             <div className="flex gap-2">
               <div className="relative flex-1">
-                <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-slate-500" />
+                <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-ink-muted" />
                 <input
                   type="text"
                   placeholder="Search chunk text or ID..."
                   value={chunkSearchQuery}
                   onChange={(e) => setChunkSearchQuery(e.target.value)}
-                  className="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-950 border border-slate-800 rounded-lg text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+                  className="w-full pl-8 pr-3 py-1.5 text-xs bg-surface-subtle border border-line rounded-[8px] text-ink placeholder-ink-muted focus:outline-none focus:border-accent"
                 />
               </div>
 
               <select
                 value={chunkDocFilter}
                 onChange={(e) => setChunkDocFilter(e.target.value)}
-                className="text-xs bg-slate-950 border border-slate-800 rounded-lg text-slate-300 px-2 py-1.5 focus:outline-none focus:border-indigo-500 max-w-[140px]"
+                className="text-xs bg-surface-subtle border border-line rounded-[8px] text-ink-secondary px-2 py-1.5 focus:outline-none focus:border-accent max-w-[140px]"
               >
                 <option value="all">All Docs ({docIds.length})</option>
                 {docIds.map((id) => (
@@ -198,7 +198,7 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
 
           <div className="flex-1 overflow-y-auto space-y-2 pr-1">
             {filteredChunks.length === 0 ? (
-              <div className="text-center py-10 text-slate-500 text-xs">
+              <div className="text-center py-10 text-ink-muted text-xs">
                 {allChunks.length === 0
                   ? 'No chunks loaded yet. Click "Load Northstar Corpus" in the header to ingest PDFs.'
                   : 'No chunks matching the current filter.'}
@@ -208,20 +208,20 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
                 <div
                   key={chunk.id}
                   onClick={() => onInspectChunk(chunk)}
-                  className="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80 hover:border-indigo-500/50 hover:bg-slate-900 transition cursor-pointer text-xs group"
+                  className="p-3 rounded-[10px] bg-surface-subtle border border-line/80 hover:border-accent/50 hover:bg-surface transition cursor-pointer text-xs group"
                 >
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="font-mono text-[11px] text-indigo-400 font-semibold group-hover:text-indigo-300">
+                    <span className="font-mono text-[11px] text-accent font-semibold group-hover:text-accent">
                       {chunk.id}
                     </span>
-                    <span className="text-[10px] text-slate-500 font-mono">
+                    <span className="text-[10px] text-ink-muted font-mono">
                       {chunk.text.length} chars · p.{chunk.page}
                     </span>
                   </div>
-                  <div className="text-slate-300 font-medium text-[11px] mb-1 truncate">
+                  <div className="text-ink-secondary font-medium text-[11px] mb-1 truncate">
                     {chunk.title}
                   </div>
-                  <p className="text-slate-400 text-[11px] line-clamp-2 leading-relaxed">
+                  <p className="text-ink-muted text-[11px] line-clamp-2 leading-relaxed">
                     {chunk.text}
                   </p>
                 </div>
@@ -235,22 +235,22 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
       {activeTab === 'search' && (
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-ink-muted mb-2">
               Query Vector Embedding
             </h4>
             {queryVectorSample ? (
-              <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono text-[11px] text-slate-300 space-y-1.5">
-                <div className="flex justify-between text-slate-400 text-[10px]">
+              <div className="p-3 rounded-[10px] bg-surface-subtle border border-line font-mono text-[11px] text-ink-secondary space-y-1.5">
+                <div className="flex justify-between text-ink-muted text-[10px]">
                   <span>Model: Xenova/all-MiniLM-L6-v2</span>
                   <span>Norm: 1.0 (Unit Normalized)</span>
                   <span>Dims: 384</span>
                 </div>
-                <div className="text-indigo-400 break-all">
+                <div className="text-accent break-all">
                   [{queryVectorSample.map((v) => v.toFixed(4)).join(', ')}, ... ]
                 </div>
               </div>
             ) : (
-              <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-500 text-center">
+              <div className="p-4 rounded-[10px] bg-surface-subtle border border-line text-xs text-ink-muted text-center">
                 Submit a query or click an evaluation chip to generate a query embedding.
               </div>
             )}
@@ -258,16 +258,16 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
 
           <div>
             <div className="flex items-center justify-between mb-2">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-ink-muted">
                 Ranked Candidates & Cosine Similarity
               </h4>
-              <span className="text-[10px] text-slate-500 font-mono">
+              <span className="text-[10px] text-ink-muted font-mono">
                 Threshold: ≥ 0.25 Cosine Dot Product
               </span>
             </div>
 
             {latestSearchResults.length === 0 ? (
-              <div className="p-6 rounded-xl bg-slate-950/60 border border-dashed border-slate-800 text-xs text-slate-500 text-center">
+              <div className="p-6 rounded-[10px] bg-surface-subtle border border-dashed border-line text-xs text-ink-muted text-center">
                 No active search results. Run a query above to see similarity score ranking.
               </div>
             ) : (
@@ -280,52 +280,52 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
                     <div
                       key={chunk.id}
                       onClick={() => onInspectChunk(chunk, score)}
-                      className={`p-3 rounded-xl border transition cursor-pointer text-xs ${
+                      className={`p-3 rounded-[10px] border transition cursor-pointer text-xs ${
                         passThreshold
-                          ? 'bg-slate-950 border-slate-800 hover:border-indigo-500/60'
-                          : 'bg-slate-950/40 border-slate-900 opacity-60'
+                          ? 'bg-surface-subtle border-line hover:border-accent/60'
+                          : 'bg-surface-subtle/60 border-line opacity-60'
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1.5">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-[10px] bg-slate-800 text-slate-300 px-1.5 py-0.2 rounded font-bold">
+                          <span className="font-mono text-[10px] bg-surface-subtle text-ink-secondary px-1.5 py-0.2 rounded font-bold">
                             #{idx + 1}
                           </span>
-                          <span className="font-mono text-indigo-400 font-semibold text-[11px]">
+                          <span className="font-mono text-accent font-semibold text-[11px]">
                             {chunk.docId}
                           </span>
-                          <span className="text-slate-400 text-[10px]">p.{chunk.page}</span>
+                          <span className="text-ink-muted text-[10px]">p.{chunk.page}</span>
                         </div>
 
                         <div className="flex items-center gap-2">
                           <span
                             className={`font-mono font-bold text-xs px-2 py-0.5 rounded ${
                               score >= 0.45
-                                ? 'bg-emerald-950 text-emerald-400 border border-emerald-800'
+                                ? 'bg-success-bg text-success border border-success/40'
                                 : score >= 0.25
-                                ? 'bg-indigo-950 text-indigo-300 border border-indigo-800'
-                                : 'bg-rose-950 text-rose-400 border border-rose-800'
+                                ? 'bg-accent-subtle text-accent border border-line-strong'
+                                : 'bg-danger-bg text-danger border border-danger/40'
                             }`}
                           >
                             dot = {score.toFixed(4)} ({percent}%)
                           </span>
                           {passThreshold ? (
                             <span title="Passed threshold (included in context)">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-success" />
                             </span>
                           ) : (
                             <span title="Below threshold (discarded)">
-                              <XCircle className="w-3.5 h-3.5 text-rose-400" />
+                              <XCircle className="w-3.5 h-3.5 text-danger" />
                             </span>
                           )}
                         </div>
                       </div>
 
-                      <div className="text-slate-300 font-medium text-[11px] mb-1 truncate">
+                      <div className="text-ink-secondary font-medium text-[11px] mb-1 truncate">
                         {chunk.title}
                       </div>
 
-                      <p className="text-slate-400 text-[11px] line-clamp-2 leading-relaxed">
+                      <p className="text-ink-muted text-[11px] line-clamp-2 leading-relaxed">
                         {chunk.text}
                       </p>
                     </div>
@@ -342,14 +342,14 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-ink-muted">
                 System Prompt (Guardrail Directives)
               </h4>
-              <span className="text-[10px] text-emerald-400 font-semibold">
+              <span className="text-[10px] text-success font-semibold">
                 Strict Grounding Enabled
               </span>
             </div>
-            <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono text-[11px] text-slate-300 leading-relaxed whitespace-pre-wrap">
+            <div className="p-3 rounded-[10px] bg-surface-subtle border border-line font-mono text-[11px] text-ink-secondary leading-relaxed whitespace-pre-wrap">
               {assembledPrompt?.systemPrompt ||
                 'You are an internal corporate assistant for Northstar Urgent Care Cooperative. Answer the user question strictly using only the context snippets provided below. If the information is not contained in the context, explicitly respond: "I cannot find this information in the provided documentation." Do not make assumptions, extrapolate, or invent policies or clinical details not stated. Cite documents using [Source: <filename>, Page: <page>].'}
             </div>
@@ -357,14 +357,14 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
 
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-ink-muted">
                 User Prompt with Assembled Context
               </h4>
-              <span className="text-[10px] text-slate-400 font-mono">
+              <span className="text-[10px] text-ink-muted font-mono">
                 {assembledPrompt?.includedChunks.length || 0} Snippets Injected
               </span>
             </div>
-            <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono text-[11px] text-slate-300 leading-relaxed whitespace-pre-wrap max-h-96 overflow-y-auto">
+            <div className="p-3 rounded-[10px] bg-surface-subtle border border-line font-mono text-[11px] text-ink-secondary leading-relaxed whitespace-pre-wrap max-h-96 overflow-y-auto">
               {assembledPrompt?.userPrompt ||
                 '(No active query prompt assembled. Run a question to inspect the exact injected context.)'}
             </div>
@@ -376,28 +376,28 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
       {activeTab === 'diagnostics' && (
         <div className="flex-1 overflow-y-auto p-4 space-y-4 text-xs">
           {/* Hardware & WebGPU */}
-          <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-            <h4 className="font-bold uppercase tracking-wider text-slate-400 text-[10px] flex items-center gap-1.5">
-              <Cpu className="w-3.5 h-3.5 text-indigo-400" />
+          <div className="p-3.5 rounded-[10px] bg-surface-subtle border border-line space-y-2">
+            <h4 className="font-bold uppercase tracking-wider text-ink-muted text-[10px] flex items-center gap-1.5">
+              <Cpu className="w-3.5 h-3.5 text-accent" />
               WebGPU Adapter & Hardware
             </h4>
             <div className="space-y-1 font-mono text-[11px]">
               <div className="flex justify-between">
-                <span className="text-slate-400">WebGPU Available:</span>
+                <span className="text-ink-muted">WebGPU Available:</span>
                 <span
-                  className={gpuStatus?.supported ? 'text-emerald-400 font-bold' : 'text-amber-400'}
+                  className={gpuStatus?.supported ? 'text-success font-bold' : 'text-warn'}
                 >
                   {gpuStatus?.supported ? 'Yes (Supported)' : 'No (CPU Fallback)'}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Adapter Name:</span>
-                <span className="text-slate-200 truncate max-w-[200px]">
+                <span className="text-ink-muted">Adapter Name:</span>
+                <span className="text-ink truncate max-w-[200px]">
                   {gpuStatus?.adapterName || 'None'}
                 </span>
               </div>
               {gpuStatus?.reason && (
-                <div className="mt-1 pt-1 border-t border-slate-800 text-[10px] text-amber-300">
+                <div className="mt-1 pt-1 border-t border-line text-[10px] text-warn">
                   {gpuStatus.reason}
                 </div>
               )}
@@ -405,31 +405,31 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
           </div>
 
           {/* Embedding & In-Memory Store */}
-          <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-            <h4 className="font-bold uppercase tracking-wider text-slate-400 text-[10px] flex items-center gap-1.5">
-              <Database className="w-3.5 h-3.5 text-indigo-400" />
+          <div className="p-3.5 rounded-[10px] bg-surface-subtle border border-line space-y-2">
+            <h4 className="font-bold uppercase tracking-wider text-ink-muted text-[10px] flex items-center gap-1.5">
+              <Database className="w-3.5 h-3.5 text-accent" />
               In-Memory Vector Heap
             </h4>
             <div className="space-y-1 font-mono text-[11px]">
               <div className="flex justify-between">
-                <span className="text-slate-400">Embedding Model:</span>
-                <span className="text-slate-200">Xenova/all-MiniLM-L6-v2 (quantized ONNX)</span>
+                <span className="text-ink-muted">Embedding Model:</span>
+                <span className="text-ink">Xenova/all-MiniLM-L6-v2 (quantized ONNX)</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Embedding Dimensions:</span>
-                <span className="text-slate-200">{storeStats.vectorDimensions || 384}</span>
+                <span className="text-ink-muted">Embedding Dimensions:</span>
+                <span className="text-ink">{storeStats.vectorDimensions || 384}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Documents Stored:</span>
-                <span className="text-slate-200">{storeStats.documentsIndexed}</span>
+                <span className="text-ink-muted">Documents Stored:</span>
+                <span className="text-ink">{storeStats.documentsIndexed}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Chunks Stored:</span>
-                <span className="text-slate-200">{storeStats.chunkCount}</span>
+                <span className="text-ink-muted">Chunks Stored:</span>
+                <span className="text-ink">{storeStats.chunkCount}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Vector Memory Footprint:</span>
-                <span className="text-indigo-400 font-bold">
+                <span className="text-ink-muted">Vector Memory Footprint:</span>
+                <span className="text-accent font-bold">
                   {formatBytes(storeStats.estimatedMemoryBytes)}
                 </span>
               </div>
@@ -437,30 +437,30 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
           </div>
 
           {/* WebLLM Cache & Status */}
-          <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-            <h4 className="font-bold uppercase tracking-wider text-slate-400 text-[10px] flex items-center gap-1.5">
-              <HardDrive className="w-3.5 h-3.5 text-indigo-400" />
+          <div className="p-3.5 rounded-[10px] bg-surface-subtle border border-line space-y-2">
+            <h4 className="font-bold uppercase tracking-wider text-ink-muted text-[10px] flex items-center gap-1.5">
+              <HardDrive className="w-3.5 h-3.5 text-accent" />
               WebLLM Model Runtime
             </h4>
             <div className="space-y-1 font-mono text-[11px]">
               <div className="flex justify-between">
-                <span className="text-slate-400">Model ID:</span>
-                <span className="text-slate-200 truncate max-w-[200px]">
+                <span className="text-ink-muted">Model ID:</span>
+                <span className="text-ink truncate max-w-[200px]">
                   {llmState.selectedModel}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Engine Ready:</span>
-                <span className={llmState.isReady ? 'text-emerald-400' : 'text-slate-400'}>
+                <span className="text-ink-muted">Engine Ready:</span>
+                <span className={llmState.isReady ? 'text-success' : 'text-ink-muted'}>
                   {llmState.isReady ? 'Yes (Loaded in WebGPU)' : 'Not yet warmed up'}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Cache Status:</span>
-                <span className="text-slate-300">CacheStorage / IndexedDB</span>
+                <span className="text-ink-muted">Cache Status:</span>
+                <span className="text-ink-secondary">CacheStorage / IndexedDB</span>
               </div>
               {llmState.error && (
-                <div className="mt-1 pt-1 border-t border-slate-800 text-[10px] text-rose-400">
+                <div className="mt-1 pt-1 border-t border-line text-[10px] text-danger">
                   {llmState.error}
                 </div>
               )}
