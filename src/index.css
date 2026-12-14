@@ -63,3 +63,7 @@
     scroll-behavior: auto !important;
   }
 }
+
+.font-display {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
