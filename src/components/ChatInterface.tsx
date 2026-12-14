@@ -88,8 +88,8 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
       <div className="space-y-3">
         {/* Anti-Hallucination Guardrail Callout */}
         {isAbstained && (
-          <div className="flex items-center gap-2 p-2.5 rounded-lg bg-amber-950/40 border border-amber-800 text-amber-300 text-xs font-medium">
-            <AlertOctagon className="w-4 h-4 text-amber-400 shrink-0" />
+          <div className="flex items-center gap-2 p-2.5 rounded-lg bg-warn-bg border border-line text-warn text-xs font-medium">
+            <AlertOctagon className="w-4 h-4 text-warn shrink-0" />
             <span>
               <strong>Guardrail Triggered:</strong> Assistant abstained because the requested facts are not present in the indexed Northstar documentation.
             </span>
@@ -98,8 +98,8 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
 
         {/* Fallback Mode Note */}
         {msg.mode === 'retrieval-fallback' && (
-          <div className="flex items-center gap-2 p-2 rounded-lg bg-indigo-950/40 border border-indigo-800/80 text-indigo-300 text-xs">
-            <Layers className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+          <div className="flex items-center gap-2 p-2 rounded-lg bg-info-bg border border-line text-info text-xs">
+            <Layers className="w-3.5 h-3.5 text-info shrink-0" />
             <span>
               <strong>Semantic Retrieval Only:</strong> Generated using in-memory dot-product ranking without active WebGPU LLM.
             </span>
@@ -107,18 +107,18 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
         )}
 
         {/* Main Text Content */}
-        <div className="text-sm leading-relaxed whitespace-pre-wrap select-text text-slate-100">
+        <div className="text-sm leading-relaxed whitespace-pre-wrap select-text text-ink">
           {text}
           {msg.isStreaming && (
-            <span className="inline-block w-2 h-4 ml-1 bg-indigo-400 animate-pulse align-middle" />
+            <span className="inline-block w-2 h-4 ml-1 bg-accent animate-pulse align-middle" />
           )}
         </div>
 
         {/* Citations Badges Bar */}
         {msg.citations && msg.citations.length > 0 && (
-          <div className="pt-2 border-t border-slate-800/80 mt-3">
-            <div className="flex items-center gap-1.5 mb-2 text-xs font-semibold text-slate-400">
-              <Bookmark className="w-3.5 h-3.5 text-indigo-400" />
+          <div className="pt-2 border-t border-line mt-3">
+            <div className="flex items-center gap-1.5 mb-2 text-xs font-semibold text-ink-muted">
+              <Bookmark className="w-3.5 h-3.5 text-accent" />
               <span>Grounded Citations ({msg.citations.length}):</span>
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -126,15 +126,15 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
                 <button
                   key={`${chunk.id}-${idx}`}
                   onClick={() => onInspectCitation(chunk, score)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 hover:bg-slate-700 text-indigo-300 hover:text-indigo-200 border border-slate-700 hover:border-indigo-500/50 transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-surface-subtle text-ink hover:bg-surface border border-line hover:border-accent/50 transition cursor-pointer"
                   title={`Click to view snippet from ${chunk.source} (Similarity: ${(
                     score * 100
                   ).toFixed(1)}%)`}
                 >
-                  <span className="font-mono text-[11px] font-semibold text-indigo-400">
+                  <span className="font-mono text-[11px] font-semibold text-accent">
                     [{chunk.docId}, p. {chunk.page}]
                   </span>
-                  <span className="text-[10px] text-slate-400 font-mono">
+                  <span className="text-[10px] text-ink-muted font-mono">
                     {(score * 100).toFixed(0)}%
                   </span>
                   <ExternalLink className="w-2.5 h-2.5 opacity-60" />
@@ -148,29 +148,29 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
   };
 
   return (
-    <div className="flex flex-col h-full min-h-0 bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
+    <div className="flex flex-col h-full min-h-0 bg-surface rounded-[12px] border border-line overflow-hidden shadow-card">
       {/* Thread Container (Scrollable) */}
       <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-5">
         {messages.length === 0 ? (
-          <div className="h-full flex flex-col items-center justify-center text-center p-6 text-slate-400 max-w-lg mx-auto">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-950/80 border border-indigo-800/80 flex items-center justify-center mb-4 text-indigo-400 shadow-lg shadow-indigo-600/10">
+          <div className="h-full flex flex-col items-center justify-center text-center p-6 text-ink-muted max-w-lg mx-auto">
+            <div className="w-12 h-12 rounded-[8px] bg-accent-subtle border border-line flex items-center justify-center mb-4 text-accent">
               <Sparkles className="w-6 h-6" />
             </div>
-            <h3 className="text-base font-bold text-white mb-1">
+            <h3 className="text-base font-bold text-ink mb-1">
               Ask anything about Northstar Urgent Care
             </h3>
-            <p className="text-xs text-slate-400 mb-6 leading-relaxed">
+            <p className="text-[13px] text-ink-muted mb-6 leading-relaxed">
               Every answer is grounded in the in-memory vector index. Pick a test query from the
               evaluation bar above or type your own question below.
             </p>
             <div className="flex flex-wrap gap-2 justify-center text-xs">
-              <span className="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+              <span className="px-2.5 py-1 rounded-[4px] bg-surface-subtle text-ink border border-line">
                 Unit-normalized Cosine Dot Product
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+              <span className="px-2.5 py-1 rounded-[4px] bg-surface-subtle text-ink border border-line">
                 100% In-Memory Local Heap
               </span>
-              <span className="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+              <span className="px-2.5 py-1 rounded-[4px] bg-surface-subtle text-ink border border-line">
                 Zero Cloud Telemetry
               </span>
             </div>
@@ -184,7 +184,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
               }`}
             >
               {msg.sender === 'assistant' && (
-                <div className="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center text-white shrink-0 mt-0.5 shadow-md shadow-indigo-600/20">
+                <div className="w-8 h-8 rounded-xl bg-accent flex items-center justify-center text-ink-inverse shrink-0 mt-0.5">
                   <Bot className="w-4 h-4" />
                 </div>
               )}
@@ -192,8 +192,8 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
               <div
                 className={`max-w-[85%] sm:max-w-[78%] rounded-2xl p-4 shadow-sm border ${
                   msg.sender === 'user'
-                    ? 'bg-indigo-600 text-white border-indigo-500 rounded-tr-none'
-                    : 'bg-slate-950/80 text-slate-200 border-slate-800 rounded-tl-none'
+                    ? 'bg-accent text-ink-inverse border-accent rounded-tr-none'
+                    : 'bg-surface text-ink border-line rounded-tl-none'
                 }`}
               >
                 {/* Header info */}
@@ -211,11 +211,11 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
                     {msg.sender === 'assistant' && (
                       <button
                         onClick={() => copyToClipboard(msg.text, msg.id)}
-                        className="hover:text-white transition"
+                        className="hover:text-ink-inverse transition"
                         title="Copy answer"
                       >
                         {copiedId === msg.id ? (
-                          <Check className="w-3 h-3 text-emerald-400" />
+                          <Check className="w-3 h-3 text-success" />
                         ) : (
                           <Copy className="w-3 h-3" />
                         )}
@@ -232,7 +232,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
               </div>
 
               {msg.sender === 'user' && (
-                <div className="w-8 h-8 rounded-xl bg-slate-800 flex items-center justify-center text-slate-300 shrink-0 mt-0.5 border border-slate-700">
+                <div className="w-8 h-8 rounded-xl bg-surface-subtle flex items-center justify-center text-ink shrink-0 mt-0.5 border border-line">
                   <User className="w-4 h-4" />
                 </div>
               )}
@@ -243,23 +243,24 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
       </div>
 
       {/* Pinned Bottom Input Form Bar */}
-      <div className="p-3 sm:p-4 bg-slate-950/95 border-t border-slate-800 shrink-0 sticky bottom-0 z-20">
+      <div className="p-3 sm:p-4 bg-surface border-t border-line shrink-0 sticky bottom-0 z-20">
         <form onSubmit={handleSubmit} className="flex gap-2">
           <input
             type="text"
+            aria-label="Ask a question about Northstar procedures, policies, or records"
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
             placeholder="Ask a question about Northstar procedures, policies, or records..."
             disabled={isGenerating}
-            className="flex-1 bg-slate-900 border border-slate-750 focus:border-indigo-500 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none transition shadow-inner"
+            className="flex-1 bg-surface-subtle border border-line-strong focus:border-accent rounded-[8px] px-4 py-3 text-sm text-ink placeholder-ink-muted focus:outline-none transition"
           />
           <button
             type="submit"
             disabled={!inputText.trim() || isGenerating}
             className={`px-5 py-3 rounded-xl font-semibold text-sm flex items-center gap-2 transition shadow-md cursor-pointer ${
               !inputText.trim() || isGenerating
-                ? 'bg-slate-800 text-slate-500 cursor-not-allowed'
-                : 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-indigo-600/30'
+                ? 'bg-surface-strong text-ink-muted cursor-not-allowed'
+                : 'bg-accent hover:bg-accent-hover text-ink-inverse shadow-card'
             }`}
           >
             <span>{isGenerating ? 'Thinking...' : 'Ask'}</span>
@@ -267,11 +268,11 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
           </button>
         </form>
 
-        <div className="flex items-center justify-between text-[11px] text-slate-500 mt-2 px-1">
+        <div className="flex items-center justify-between text-[11px] text-ink-muted mt-2 px-1">
           <span>Grounding: all answers are verifiable against local PDF citations</span>
           <button
             onClick={() => onOpenDevTools('prompt')}
-            className="text-indigo-400 hover:text-indigo-300 underline font-medium cursor-pointer"
+            className="text-accent hover:underline font-medium cursor-pointer"
           >
             Inspect Assembled System Prompt
           </button>
