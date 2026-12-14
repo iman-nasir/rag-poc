@@ -65,7 +65,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-ink-muted hover:text-white rounded-[8px] hover:bg-surface-subtle transition"
+            className="p-1.5 text-ink-muted hover:text-ink rounded-[8px] hover:bg-surface transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -106,7 +106,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   >
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <span className="font-semibold text-xs text-white truncate max-w-[170px]">
+                        <span className="font-semibold text-xs text-ink truncate max-w-[170px]">
                           {m.name}
                         </span>
                         <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface text-accent border border-line-strong">
@@ -159,7 +159,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   >
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <span className="font-semibold text-xs text-white truncate max-w-[170px]">
+                        <span className="font-semibold text-xs text-ink truncate max-w-[170px]">
                           {em.name}
                         </span>
                         <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface text-success border border-line-strong">
@@ -300,7 +300,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </button>
             <button
               onClick={onClose}
-              className="px-4 py-1.5 rounded-[10px] bg-surface-subtle hover:bg-surface-subtle text-ink font-semibold text-xs transition cursor-pointer"
+              className="px-4 py-1.5 rounded-[10px] bg-surface-subtle hover:bg-surface text-ink font-semibold text-xs transition cursor-pointer"
             >
               Done
             </button>

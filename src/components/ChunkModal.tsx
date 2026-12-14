@@ -48,7 +48,7 @@ export const ChunkModal: React.FC<ChunkModalProps> = ({
 
           <button
             onClick={onClose}
-            className="p-1.5 text-ink-muted hover:text-ink-inverse rounded-[8px] hover:bg-surface-subtle transition"
+            className="p-1.5 text-ink-muted hover:text-ink rounded-[8px] hover:bg-surface transition"
             title="Close dialog"
           >
             <X className="w-5 h-5" />
@@ -131,7 +131,7 @@ export const ChunkModal: React.FC<ChunkModalProps> = ({
           )}
           <button
             onClick={onClose}
-            className="px-4 py-1.5 rounded-[8px] bg-surface-subtle hover:bg-surface-subtle text-ink font-semibold transition cursor-pointer"
+            className="px-4 py-1.5 rounded-[8px] bg-surface-subtle hover:bg-surface text-ink font-semibold transition cursor-pointer"
           >
             Close
           </button>

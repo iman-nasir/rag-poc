@@ -211,7 +211,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
                     {msg.sender === 'assistant' && (
                       <button
                         onClick={() => copyToClipboard(msg.text, msg.id)}
-                        className="hover:text-ink-inverse transition"
+                        className="hover:text-ink transition"
                         title="Copy answer"
                       >
                         {copiedId === msg.id ? (

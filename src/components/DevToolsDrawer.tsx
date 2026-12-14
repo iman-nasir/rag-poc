@@ -94,7 +94,7 @@ export const DevToolsDrawer: React.FC<DevToolsDrawerProps> = ({
 
           <button
             onClick={onClose}
-            className="text-xs text-ink-muted hover:text-white px-2 py-1 rounded bg-surface-subtle hover:bg-surface-subtle transition"
+            className="text-xs text-ink-muted hover:text-ink px-2 py-1 rounded bg-surface-subtle hover:bg-surface transition"
           >
             Hide Drawer
           </button>
